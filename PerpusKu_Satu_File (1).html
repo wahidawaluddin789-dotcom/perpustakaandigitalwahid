@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1687d9">
+  <meta name="description" content="Perpustakaan Digital - aplikasi katalog, peminjaman, dan koleksi buku digital.">
+  <title>PerpusKu — Perpustakaan Digital</title>
+  <style>
+    :root{--blue:#1687d9;--blue2:#eaf6ff;--navy:#123b5d;--ink:#183247;--muted:#71869a;--line:#e4edf4;--bg:#f5f9fc;--white:#fff;--shadow:0 12px 35px rgba(28,87,130,.09);--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+    .sidebar{background:#fff;border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;z-index:5}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}.brand-icon{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#39b5f5,#1676c5);display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 18px #1687d933}.brand strong{font-size:18px;color:var(--navy)}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+    .nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#9aabba;padding:12px 12px 9px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#668095;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:650;font-size:13px}.nav button span{width:20px;text-align:center;font-size:17px}.nav button.active,.nav button:hover{background:var(--blue2);color:var(--blue)}.side-bottom{margin-top:auto;background:linear-gradient(145deg,#e9f7ff,#f4fbff);border:1px solid #d9efff;border-radius:16px;padding:15px}.side-bottom strong{font-size:13px}.side-bottom p{font-size:11px;line-height:1.5;color:var(--muted);margin:7px 0 12px}.side-bottom button{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:700}
+    main{min-width:0;padding:25px clamp(16px,3vw,42px) 90px;max-width:1500px;width:100%;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.mobile-brand{display:none}.greeting small{color:var(--muted);font-size:12px}.greeting h1{font-size:23px;margin:5px 0 0;color:var(--navy)}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{border:1px solid var(--line);background:#fff;width:40px;height:40px;border-radius:13px;color:#52718a;position:relative}.avatar{width:40px;height:40px;border-radius:14px;background:#d8efff;color:#1478bd;display:grid;place-items:center;font-weight:800;font-size:13px}.hero{background:linear-gradient(110deg,#137cc8,#36b5ee);border-radius:24px;padding:28px 30px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;position:relative;box-shadow:0 14px 30px #1687d926}.hero:after{content:"";position:absolute;width:240px;height:240px;border:35px solid #ffffff18;border-radius:50%;right:10%;top:-130px}.hero-content{position:relative;z-index:1;max-width:560px}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;opacity:.8}.hero h2{font-size:clamp(22px,3vw,30px);margin:9px 0}.hero p{font-size:13px;line-height:1.6;opacity:.88;max-width:480px;margin:0 0 17px}.hero button{border:0;background:#fff;color:#1478bd;padding:11px 16px;border-radius:11px;font-size:12px;font-weight:800}.hero-art{font-size:88px;position:relative;z-index:1;filter:drop-shadow(0 12px 12px #064a7733);margin-right:4%}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 27px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px;display:flex;align-items:center;gap:12px}.stat-icon{width:42px;height:42px;border-radius:13px;background:var(--blue2);display:grid;place-items:center;font-size:19px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;color:var(--navy);margin-top:3px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}.section-head h2{font-size:18px;color:var(--navy);margin:0}.section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}.text-btn{border:0;background:transparent;color:var(--blue);font-weight:750;font-size:12px;padding:7px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.search-wrap{position:relative;flex:1;min-width:190px}.search-wrap span{position:absolute;left:13px;top:10px;color:#91a5b5}.search-wrap input{width:100%;padding:11px 13px 11px 38px;border:1px solid var(--line);background:#fff;border-radius:12px;outline:none;font-size:12px}.search-wrap input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#79c6f4;box-shadow:0 0 0 3px #dff3ff}.toolbar select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;color:#526f84;font-size:12px;outline:none}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.chip{border:1px solid var(--line);background:#fff;color:#698398;padding:8px 13px;border-radius:30px;font-size:11px;font-weight:700}.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.book-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:12px;transition:.2s;min-width:0}.book-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.cover{height:160px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff;text-align:center;padding:15px;background:linear-gradient(145deg,#49b9ed,#1679c4)}.cover:before{content:"";position:absolute;width:130px;height:130px;border:1px solid #ffffff55;border-radius:50%;right:-45px;top:-45px}.cover .cover-emoji{font-size:44px;filter:drop-shadow(0 5px 5px #123b5d44)}.cover b{font-family:Georgia,serif;font-size:16px;line-height:1.25;max-width:150px;position:relative}.cover small{font-size:9px;letter-spacing:1px;opacity:.8;position:relative;margin-top:6px}.cover.green{background:linear-gradient(145deg,#53c8ad,#167f79)}.cover.purple{background:linear-gradient(145deg,#a88ce9,#6250b3)}.cover.orange{background:linear-gradient(145deg,#ffb56b,#d87536)}.cover.navy{background:linear-gradient(145deg,#527ba7,#24415f)}.cover.pink{background:linear-gradient(145deg,#f28eb1,#bd527b)}.cover.teal{background:linear-gradient(145deg,#55c6cb,#21828c)}.book-meta{padding:11px 2px 2px}.book-meta h3{font-size:13px;margin:0 0 5px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.book-meta p{font-size:10px;color:var(--muted);margin:0 0 9px}.book-foot{display:flex;align-items:center;justify-content:space-between;gap:5px}.tag{font-size:9px;background:#edf7fd;color:#2486bf;border-radius:20px;padding:5px 8px;font-weight:750}.rating{font-size:10px;color:#e5a331}.card-actions{display:flex;gap:6px;margin-top:10px}.card-actions button{flex:1;border:1px solid var(--line);background:#fff;color:#4e7189;border-radius:9px;padding:8px 5px;font-size:10px;font-weight:750}.card-actions button.primary{background:var(--blue);border-color:var(--blue);color:#fff}.card-actions button:hover{border-color:var(--blue)}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf2f6;font-size:11px}th{color:#8ba0b0;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td{color:#526d82}.status{display:inline-block;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;background:#e8f8f0;color:#249568}.status.pending{background:#fff4df;color:#b77a16}.status.returned{background:#edf4fb;color:#65839a}
+    .empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:12px}.empty b{display:block;font-size:30px;margin-bottom:8px}.page{display:none}.page.active{display:block}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.profile-card{display:flex;align-items:center;gap:15px}.big-avatar{width:62px;height:62px;border-radius:20px;background:#dff3ff;color:#1687d9;display:grid;place-items:center;font-size:22px;font-weight:850}.profile-card h3{margin:0 0 4px;font-size:16px}.profile-card p{margin:0;color:var(--muted);font-size:11px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:11px;font-weight:750;color:#59758a}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;outline:none;background:#fff;font-size:12px;color:var(--ink)}.field textarea{min-height:75px;resize:vertical}.primary-btn,.secondary-btn,.danger-btn{border:0;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:800}.primary-btn{background:var(--blue);color:#fff}.secondary-btn{background:#eaf6ff;color:#1680c8}.danger-btn{background:#fff0f0;color:#cf5555}.two-col{display:grid;grid-template-columns:1.3fr .7fr;gap:15px}.quick-list{display:grid;gap:11px}.quick-item{display:flex;align-items:center;gap:10px}.quick-item .mini{width:38px;height:43px;border-radius:8px;background:#e7f5ff;display:grid;place-items:center;font-size:18px}.quick-item b{font-size:11px;display:block}.quick-item small{font-size:10px;color:var(--muted)}
+    .bottom-nav{display:none}.modal-backdrop{position:fixed;inset:0;background:#09243c88;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.show{display:flex}.modal{background:#fff;width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 20px 60px #06213b44}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.modal-head h2{font-size:18px;margin:0;color:var(--navy)}.close{border:0;background:#f0f5f8;border-radius:9px;width:32px;height:32px;color:#668095}.detail{display:grid;grid-template-columns:135px 1fr;gap:17px}.detail .cover{height:180px}.detail h3{font-size:17px;margin:0 0 6px}.detail p{font-size:11px;color:var(--muted);line-height:1.6}.detail .detail-line{font-size:10px;color:#57758b;margin:7px 0}.reader{background:#f9fcff;border:1px solid var(--line);padding:18px;border-radius:13px;font-family:Georgia,serif;line-height:1.8;color:#38556b;font-size:14px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#173d5a;color:white;padding:11px 17px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:1100px){.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.app{display:block}.sidebar{display:none}main{padding:18px 15px 90px}.mobile-brand{display:flex;align-items:center;gap:8px;font-weight:850;color:var(--navy)}.mobile-brand span{width:32px;height:32px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:white}.topbar{margin-bottom:18px}.greeting{display:none}.top-actions{margin-left:auto}.hero{padding:22px 20px;border-radius:20px}.hero-art{font-size:58px;margin-right:0}.hero p{font-size:11px}.stats{gap:9px;margin:14px 0 22px}.stat{padding:12px;gap:9px}.stat-icon{width:36px;height:36px;font-size:16px}.stat strong{font-size:18px}.stat small{font-size:9px}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cover{height:145px}.book-card{padding:9px}.section-head h2{font-size:16px}.toolbar select{flex:1}.two-col,.profile-grid{grid-template-columns:1fr}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:10}.bottom-nav button{border:0;background:transparent;color:#8aa0b0;display:grid;gap:3px;justify-items:center;font-size:9px;font-weight:700;min-width:55px}.bottom-nav button span{font-size:18px}.bottom-nav button.active{color:var(--blue)}.detail{grid-template-columns:100px 1fr}.detail .cover{height:145px}.modal{padding:17px}.hero-art{opacity:.85}}
+    @media(max-width:380px){.hero-art{display:none}.stats{grid-template-columns:repeat(2,1fr)}.cover{height:130px}.card-actions button{font-size:9px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">📚</div><div><strong>PerpusKu</strong><small>Digital Library</small></div></div>
+    <div class="nav-label">MENU UTAMA</div>
+    <nav class="nav" id="sideNav">
+      <button class="active" data-page="home"><span>⌂</span>Beranda</button>
+      <button data-page="catalog"><span>▤</span>Katalog Buku</button>
+      <button data-page="loans"><span>⇄</span>Peminjaman Saya</button>
+      <button data-page="favorites"><span>♡</span>Buku Favorit</button>
+      <button data-page="history"><span>◷</span>Riwayat</button>
+    </nav>
+    <div class="nav-label">LAINNYA</div>
+    <nav class="nav"><button data-page="profile"><span>◎</span>Profil Saya</button><button id="helpBtn"><span>?</span>Pusat Bantuan</button></nav>
+    <div class="side-bottom"><strong>📖 Baca setiap hari!</strong><p>Temukan pengetahuan baru dari koleksi buku digital PerpusKu.</p><button id="browseBtn">Jelajahi Buku →</button></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="mobile-brand"><span>📚</span> PerpusKu</div>
+      <div class="greeting"><small id="todayText">Selamat datang kembali 👋</small><h1 id="pageTitle">Beranda</h1></div>
+      <div class="top-actions"><button class="icon-btn" id="notifyBtn" aria-label="Notifikasi">♧</button><div class="avatar" id="topAvatar">WA</div></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="hero"><div class="hero-content"><div class="eyebrow">PERPUSTAKAAN DIGITAL</div><h2>Jelajahi Dunia Melalui Buku</h2><p>Temukan koleksi bacaan pilihan, pinjam buku favoritmu, dan perluas wawasan kapan saja.</p><button data-go="catalog">Temukan Buku <span>→</span></button></div><div class="hero-art">📚</div></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-icon">📚</div><div><small>Total Koleksi</small><strong id="statBooks">12</strong></div></div>
+        <div class="stat"><div class="stat-icon">📖</div><div><small>Sedang Dipinjam</small><strong id="statLoans">0</strong></div></div>
+        <div class="stat"><div class="stat-icon">♡</div><div><small>Buku Favorit</small><strong id="statFavs">0</strong></div></div>
+        <div class="stat"><div class="stat-icon">✓</div><div><small>Selesai Dibaca</small><strong id="statRead">0</strong></div></div>
+      </div>
+      <div class="section-head"><div><h2>Rekomendasi Untukmu</h2><p>Pilihan buku populer minggu ini</p></div><button class="text-btn" data-go="catalog">Lihat semua →</button></div>
+      <div class="book-grid" id="recommendedGrid"></div>
+      <div class="section-head"><div><h2>Aktivitas Terbaru</h2><p>Ringkasan aktivitas perpustakaanmu</p></div></div>
+      <div class="panel" id="recentActivity"></div>
+    </section>
+
+    <section class="page" id="page-catalog">
+      <div class="section-head"><div><h2>Katalog Buku</h2><p>Jelajahi dan temukan bacaan favoritmu</p></div><span class="tag" id="catalogCount">12 buku</span></div>
+      <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Cari judul, penulis, atau kata kunci..."></div><select id="sortSelect"><option value="popular">Paling populer</option><option value="title">Judul A–Z</option><option value="rating">Rating tertinggi</option></select></div>
+      <div class="chips" id="categoryChips"></div>
+      <div class="book-grid" id="catalogGrid"></div>
+    </section>
+
+    <section class="page" id="page-loans">
+      <div class="section-head"><div><h2>Peminjaman Saya</h2><p>Kelola buku yang sedang kamu pinjam</p></div></div>
+      <div class="panel table-wrap" id="loanTable"></div>
+    </section>
+
+    <section class="page" id="page-favorites">
+      <div class="section-head"><div><h2>Buku Favorit</h2><p>Kumpulan buku yang kamu tandai</p></div></div>
+      <div class="book-grid" id="favoriteGrid"></div>
+    </section>
+
+    <section class="page" id="page-history">
+      <div class="section-head"><div><h2>Riwayat Aktivitas</h2><p>Catatan peminjaman dan pengembalian buku</p></div><button class="text-btn" id="clearHistory">Hapus riwayat</button></div>
+      <div class="panel table-wrap" id="historyTable"></div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <div class="section-head"><div><h2>Profil Saya</h2><p>Informasi akun anggota perpustakaan</p></div></div>
+      <div class="profile-grid">
+        <div class="panel profile-card"><div class="big-avatar" id="profileAvatar">WA</div><div><h3 id="profileName">Wahid Awaluddin</h3><p>Anggota Perpustakaan Digital</p><p style="margin-top:6px">ID Anggota: <b>PPK-2026-001</b></p></div></div>
+        <div class="panel"><h3 style="font-size:14px;margin:0 0 12px">Statistik Membaca</h3><div class="quick-list"><div class="quick-item"><div class="mini">📚</div><div><b id="profileBorrowed">0 buku dipinjam</b><small>Total peminjaman aktif</small></div></div><div class="quick-item"><div class="mini">⭐</div><div><b id="profileFavorite">0 buku favorit</b><small>Koleksi tersimpan</small></div></div></div></div>
+      </div>
+      <div class="panel" style="margin-top:15px"><h3 style="font-size:14px;margin:0 0 14px">Edit Profil</h3><form id="profileForm"><div class="field"><label>Nama lengkap</label><input id="nameInput" value="Wahid Awaluddin" required></div><div class="field"><label>Email</label><input id="emailInput" type="email" value="wahid@example.com"></div><div class="field"><label>Program studi</label><input id="studyInput" value="Sistem Informasi"></div><button class="primary-btn">Simpan Perubahan</button></form></div>
+      <div class="panel" style="margin-top:15px"><h3 style="font-size:14px;margin:0 0 8px">Pengaturan Data</h3><p style="font-size:11px;color:var(--muted);line-height:1.6">Data aplikasi tersimpan secara lokal pada browser perangkat ini (LocalStorage). Data demo ini bukan akun server dan tidak tersinkron ke perangkat lain.</p><button class="danger-btn" id="resetData">Reset seluruh data demo</button></div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="active" data-page="home"><span>⌂</span>Beranda</button><button data-page="catalog"><span>▤</span>Buku</button><button data-page="loans"><span>⇄</span>Pinjaman</button><button data-page="favorites"><span>♡</span>Favorit</button><button data-page="profile"><span>◎</span>Profil</button>
+</nav>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modalBox"><div class="modal-head"><h2 id="modalTitle">Detail Buku</h2><button class="close" id="closeModal">✕</button></div><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const initialBooks = [
+ {id:1,title:"Laskar Pelangi",author:"Andrea Hirata",category:"Novel",year:2005,pages:529,rating:4.9,stock:4,emoji:"🌈",color:"",desc:"Kisah inspiratif tentang perjuangan sepuluh anak Belitung dalam meraih pendidikan dan mengejar mimpi di tengah keterbatasan.",popular:98},
+ {id:2,title:"Bumi Manusia",author:"Pramoedya Ananta Toer",category:"Sastra",year:1980,pages:535,rating:4.8,stock:3,emoji:"🌏",color:"navy",desc:"Novel yang mengangkat kisah Minke, seorang pribumi terpelajar pada masa kolonial Hindia Belanda.",popular:95},
+ {id:3,title:"Filosofi Teras",author:"Henry Manampiring",category:"Pengembangan Diri",year:2018,pages:320,rating:4.8,stock:5,emoji:"🧠",color:"green",desc:"Pengantar filsafat Stoisisme yang membantu pembaca mengelola emosi dan menjalani hidup dengan lebih tenang.",popular:93},
+ {id:4,title:"Atomic Habits",author:"James Clear",category:"Pengembangan Diri",year:2018,pages:352,rating:4.9,stock:2,emoji:"⚛️",color:"orange",desc:"Panduan praktis membangun kebiasaan baik dan menghilangkan kebiasaan buruk melalui perubahan kecil yang konsisten.",popular:99},
+ {id:5,title:"Negeri 5 Menara",author:"Ahmad Fuadi",category:"Novel",year:2009,pages:423,rating:4.7,stock:4,emoji:"🕌",color:"purple",desc:"Perjalanan enam santri yang belajar tentang persahabatan, cita-cita, dan kekuatan mantra man jadda wajada.",popular:88},
+ {id:6,title:"Sapiens",author:"Yuval Noah Harari",category:"Sejarah",year:2011,pages:498,rating:4.7,stock:3,emoji:"🦴",color:"teal",desc:"Tinjauan luas mengenai sejarah manusia, dari revolusi kognitif hingga perkembangan masyarakat modern.",popular:90},
+ {id:7,title:"Clean Code",author:"Robert C. Martin",category:"Teknologi",year:2008,pages:464,rating:4.8,stock:2,emoji:"💻",color:"navy",desc:"Prinsip dan praktik menulis kode yang bersih, mudah dibaca, dan mudah dipelihara oleh pengembang perangkat lunak.",popular:92},
+ {id:8,title:"Algoritma dan Pemrograman",author:"Rinaldi Munir",category:"Teknologi",year:2016,pages:500,rating:4.6,stock:6,emoji:"⌨️",color:"",desc:"Materi dasar algoritma, pemecahan masalah, struktur data, dan pemrograman untuk mahasiswa ilmu komputer.",popular:85},
+ {id:9,title:"Bicara Itu Ada Seninya",author:"Oh Su Hyang",category:"Pengembangan Diri",year:2018,pages:240,rating:4.5,stock:3,emoji:"🎤",color:"pink",desc:"Teknik komunikasi dan berbicara yang efektif untuk membangun hubungan dan meningkatkan kepercayaan diri.",popular:83},
+ {id:10,title:"Sejarah Indonesia Modern",author:"M.C. Ricklefs",category:"Sejarah",year:2008,pages:700,rating:4.6,stock:2,emoji:"🏛️",color:"orange",desc:"Ulasan perjalanan sejarah Indonesia modern dari masa awal Islam hingga perkembangan Indonesia kontemporer.",popular:80},
+ {id:11,title:"The Psychology of Money",author:"Morgan Housel",category:"Bisnis",year:2020,pages:256,rating:4.8,stock:4,emoji:"💰",color:"green",desc:"Pelajaran tentang perilaku, keputusan, dan cara berpikir manusia dalam mengelola uang dan kekayaan.",popular:94},
+ {id:12,title:"Dasar-Dasar Manajemen",author:"George R. Terry",category:"Bisnis",year:2012,pages:380,rating:4.4,stock:5,emoji:"📊",color:"purple",desc:"Konsep perencanaan, pengorganisasian, pengarahan, dan pengawasan dalam kegiatan manajemen organisasi.",popular:78}
+];
+const STORAGE="perpusku_uas_v1";
+let state = loadState();
+let activeCategory="Semua";
+let currentPage="home";
+let selectedBook=null;
+function loadState(){
+ try{const saved=JSON.parse(localStorage.getItem(STORAGE));if(saved)return {...saved,books:initialBooks};}catch(e){}
+ return {books:initialBooks,favorites:[],loans:[],history:[],profile:{name:"Wahid Awaluddin",email:"wahid@example.com",study:"Sistem Informasi"},read:[]};
+}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(state));renderAll();}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300);}
+function dateString(d=new Date()){return d.toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});}
+function initials(name){return name.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();}
+function bookById(id){return state.books.find(b=>b.id===Number(id));}
+function coverHTML(b){return `<div class="cover ${b.color||""}"><div><div class="cover-emoji">${b.emoji}</div><b>${b.title}</b><small>PERPUSKU COLLECTION</small></div></div>`;}
+function bookCard(b){const fav=state.favorites.includes(b.id);return `<article class="book-card">${coverHTML(b)}<div class="book-meta"><h3 title="${b.title}">${b.title}</h3><p>${b.author}</p><div class="book-foot"><span class="tag">${b.category}</span><span class="rating">★ ${b.rating}</span></div><div class="card-actions"><button onclick="showDetail(${b.id})">Detail</button><button class="primary" onclick="borrowBook(${b.id})">Pinjam</button></div><div style="display:flex;justify-content:flex-end;margin-top:5px"><button class="text-btn" style="padding:3px" onclick="toggleFavorite(${b.id})">${fav?"♥ Tersimpan":"♡ Favorit"}</button></div></div></article>`;}
+function renderStats(){
+ document.getElementById("statBooks").textContent=state.books.length;
+ document.getElementById("statLoans").textContent=state.loans.filter(x=>x.status==="Dipinjam").length;
+ document.getElementById("statFavs").textContent=state.favorites.length;
+ document.getElementById("statRead").textContent=state.read.length;
+ document.getElementById("profileBorrowed").textContent=state.loans.filter(x=>x.status==="Dipinjam").length+" buku dipinjam";
+ document.getElementById("profileFavorite").textContent=state.favorites.length+" buku favorit";
+ document.getElementById("topAvatar").textContent=initials(state.profile.name);
+ document.getElementById("profileAvatar").textContent=initials(state.profile.name);
+ document.getElementById("profileName").textContent=state.profile.name;
+}
+function renderHome(){
+ document.getElementById("recommendedGrid").innerHTML=state.books.slice().sort((a,b)=>b.popular-a.popular).slice(0,4).map(bookCard).join("");
+ const recent=state.history.slice(-3).reverse();
+ document.getElementById("recentActivity").innerHTML=recent.length?recent.map(h=>`<div class="quick-item" style="padding:8px 0"><div class="mini">${h.action==="Meminjam"?"📥":"📤"}</div><div><b>${h.action}: ${h.title}</b><small>${h.date}</small></div></div>`).join(""):`<div class="empty"><b>📚</b>Belum ada aktivitas. Yuk, mulai pinjam buku!</div>`;
+}
+function renderCatalog(){
+ const q=(document.getElementById("searchInput")?.value||"").toLowerCase();
+ const sort=document.getElementById("sortSelect")?.value||"popular";
+ let books=state.books.filter(b=>(activeCategory==="Semua"||b.category===activeCategory)&&`${b.title} ${b.author} ${b.category}`.toLowerCase().includes(q));
+ if(sort==="title")books.sort((a,b)=>a.title.localeCompare(b.title));else if(sort==="rating")books.sort((a,b)=>b.rating-a.rating);else books.sort((a,b)=>b.popular-a.popular);
+ document.getElementById("catalogCount").textContent=books.length+" buku";
+ document.getElementById("catalogGrid").innerHTML=books.length?books.map(bookCard).join():`<div class="empty" style="grid-column:1/-1"><b>🔎</b>Buku tidak ditemukan. Coba kata kunci lain.</div>`;
+ const cats=["Semua",...new Set(state.books.map(b=>b.category))];
+ document.getElementById("categoryChips").innerHTML=cats.map(c=>`<button class="chip ${activeCategory===c?"active":""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+}
+function renderLoans(){
+ const loans=state.loans.filter(x=>x.status==="Dipinjam");
+ document.getElementById("loanTable").innerHTML=loans.length?`<table><thead><tr><th>Judul Buku</th><th>Tanggal Pinjam</th><th>Batas Kembali</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${loans.map(l=>`<tr><td><b>${l.title}</b></td><td>${l.borrowDate}</td><td>${l.dueDate}</td><td><span class="status pending">Dipinjam</span></td><td><button class="secondary-btn" onclick="returnBook(${l.id})">Kembalikan</button></td></tr>`).join("")}</tbody></table>`:`<div class="empty"><b>📖</b>Belum ada buku yang dipinjam.<br>Jelajahi katalog untuk meminjam buku.</div>`;
+}
+function renderFavorites(){const books=state.books.filter(b=>state.favorites.includes(b.id));document.getElementById("favoriteGrid").innerHTML=books.length?books.map(bookCard).join():`<div class="empty" style="grid-column:1/-1"><b>♡</b>Belum ada buku favorit. Tekan tombol favorit pada buku pilihanmu.</div>`;}
+function renderHistory(){document.getElementById("historyTable").innerHTML=state.history.length?`<table><thead><tr><th>Aktivitas</th><th>Judul Buku</th><th>Tanggal</th><th>Keterangan</th></tr></thead><tbody>${state.history.slice().reverse().map(h=>`<tr><td>${h.action}</td><td><b>${h.title}</b></td><td>${h.date}</td><td><span class="status ${h.action==="Meminjam"?"pending":"returned"}">${h.action==="Meminjam"?"Transaksi pinjam":"Selesai"}</span></td></tr>`).join("")}</tbody></table>`:`<div class="empty"><b>◷</b>Riwayat aktivitas masih kosong.</div>`;}
+function renderProfile(){document.getElementById("nameInput").value=state.profile.name;document.getElementById("emailInput").value=state.profile.email;document.getElementById("studyInput").value=state.profile.study;}
+function renderAll(){renderStats();renderHome();renderCatalog();renderLoans();renderFavorites();renderHistory();renderProfile();}
+function setCategory(c){activeCategory=c;renderCatalog();}
+function goPage(page){
+ currentPage=page;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ const titles={home:"Beranda",catalog:"Katalog Buku",loans:"Peminjaman Saya",favorites:"Buku Favorit",history:"Riwayat Aktivitas",profile:"Profil Saya"};
+ document.getElementById("pageTitle").textContent=titles[page]||"PerpusKu";window.scrollTo({top:0,behavior:"smooth"});
+}
+function addHistory(action,b){state.history.push({action,title:b.title,date:dateString()});}
+function borrowBook(id){
+ const b=bookById(id);if(!b)return;
+ if(state.loans.some(l=>l.bookId===b.id&&l.status==="Dipinjam")){toast("Buku ini sudah ada dalam daftar pinjaman.");return;}
+ if(b.stock<1){toast("Maaf, stok buku sedang habis.");return;}
+ const due=new Date();due.setDate(due.getDate()+7);
+ state.loans.push({id:Date.now(),bookId:b.id,title:b.title,borrowDate:dateString(),dueDate:dateString(due),status:"Dipinjam"});
+ b.stock--;addHistory("Meminjam",b);save();toast("Buku berhasil dipinjam selama 7 hari.");closeModal();
+}
+function returnBook(id){const l=state.loans.find(x=>x.id===id);if(!l)return;l.status="Dikembalikan";const b=bookById(l.bookId);if(b)b.stock++;addHistory("Mengembalikan",b||{title:l.title});save();toast("Buku berhasil dikembalikan. Terima kasih!");}
+function toggleFavorite(id){if(state.favorites.includes(id)){state.favorites=state.favorites.filter(x=>x!==id);toast("Dihapus dari favorit.");}else{state.favorites.push(id);toast("Ditambahkan ke favorit.");}save();}
+function showDetail(id){
+ const b=bookById(id);if(!b)return;selectedBook=id;
+ document.getElementById("modalTitle").textContent="Detail Buku";
+ document.getElementById("modalContent").innerHTML=`<div class="detail">${coverHTML(b)}<div><h3>${b.title}</h3><div class="detail-line">✍ ${b.author}</div><div class="detail-line">▤ ${b.category} · ${b.year}</div><div class="detail-line">📄 ${b.pages} halaman</div><div class="detail-line">★ ${b.rating}/5 · Stok ${b.stock}</div><p>${b.desc}</p><button class="primary-btn" onclick="borrowBook(${b.id})">Pinjam Buku</button> <button class="secondary-btn" onclick="toggleFavorite(${b.id});showDetail(${b.id})">♡ Favorit</button></div></div><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)">Catatan: katalog ini menggunakan data contoh untuk demonstrasi project UAS.</div>`;
+ openModal();
+}
+function openReader(id){const b=bookById(id);if(!b)return;state.read=[...new Set([...state.read,b.id])];save();document.getElementById("modalTitle").textContent="Pratinjau Bacaan";document.getElementById("modalContent").innerHTML=`<h3 style="font-family:Georgia,serif;color:var(--navy)">${b.title}</h3><p style="font-size:11px;color:var(--muted)">Oleh ${b.author}</p><div class="reader"><h3>Selamat datang di pratinjau</h3><p>${b.desc}</p><p>Ini adalah contoh tampilan pembaca buku digital. Naskah lengkap buku tidak disertakan. Pada pengembangan nyata, konten buku harus berasal dari sumber yang memiliki izin atau domain publik.</p><p>Selamat membaca dan terus tingkatkan pengetahuanmu!</p></div>`;openModal();}
+function openModal(){document.getElementById("modalBackdrop").classList.add("show");}
+function closeModal(){document.getElementById("modalBackdrop").classList.remove("show");}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>goPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>goPage(b.dataset.go)));
+document.getElementById("browseBtn").addEventListener("click",()=>goPage("catalog"));
+document.getElementById("searchInput").addEventListener("input",renderCatalog);
+document.getElementById("sortSelect").addEventListener("change",renderCatalog);
+document.getElementById("closeModal").addEventListener("click",closeModal);
+document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal();});
+document.getElementById("profileForm").addEventListener("submit",e=>{e.preventDefault();state.profile={name:document.getElementById("nameInput").value.trim(),email:document.getElementById("emailInput").value.trim(),study:document.getElementById("studyInput").value.trim()};save();toast("Profil berhasil diperbarui.");});
+document.getElementById("clearHistory").addEventListener("click",()=>{if(confirm("Hapus seluruh riwayat aktivitas?")){state.history=[];save();toast("Riwayat dihapus.");}});
+document.getElementById("resetData").addEventListener("click",()=>{if(confirm("Reset semua data demo ke kondisi awal?")){localStorage.removeItem(STORAGE);state=loadState();save();toast("Data demo berhasil direset.");}});
+document.getElementById("notifyBtn").addEventListener("click",()=>toast(state.loans.filter(x=>x.status==="Dipinjam").length?`Kamu memiliki ${state.loans.filter(x=>x.status==="Dipinjam").length} pinjaman aktif.`:"Tidak ada notifikasi baru."));
+document.getElementById("helpBtn").addEventListener("click",()=>alert("Pusat Bantuan PerpusKu\\n\\n1. Cari buku melalui menu Katalog.\\n2. Tekan Detail untuk melihat informasi buku.\\n3. Tekan Pinjam untuk meminjam buku demo.\\n4. Pengembalian dapat dilakukan melalui menu Peminjaman Saya.\\n\\nData tersimpan di browser perangkat ini."));
+document.getElementById("todayText").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+renderAll();
+</script>
+</body>
+</html>
